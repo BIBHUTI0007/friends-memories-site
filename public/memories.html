@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Friends' Special Memories</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark bg-dark mb-3">
+    <div class="container-fluid d-flex justify-content-between">
+      <span class="navbar-brand">📸 Special Memories</span>
+      <button onclick="goHome()" class="btn btn-outline-light btn-sm">🏠 Home</button>
+    </div>
+  </nav>
+
+  <!-- Touch Hint -->
+  <div class="touch-hint">👉 Tap on photo to view full screen</div>
+
+  <!-- Gallery -->
+  <div class="container">
+    <div class="row" id="memories-gallery"></div>
+  </div>
+
+  <!-- Image Preview Modal -->
+  <div id="previewModal" onclick="this.style.display='none'">
+    <img id="previewImage" src="" />
+  </div>
+
+  <!-- JS -->
+  <script>
+    fetch('/images/memories')
+      .then(res => res.json())
+      .then(images => {
+        const container = document.getElementById('memories-gallery');
+        images.forEach(file => {
+          const col = document.createElement('div');
+          col.className = 'col-md-4 mb-4';
+          const img = document.createElement('img');
+          img.src = `/images/memories/${file}`;
+          img.className = 'gallery-img';
+          col.appendChild(img);
+          container.appendChild(col);
+        });
+      });
+
+    document.addEventListener("click", function (e) {
+      if (e.target.classList.contains("gallery-img")) {
+        document.getElementById("previewImage").src = e.target.src;
+        document.getElementById("previewModal").style.display = "flex";
+      }
+    });
+
+    function goHome() {
+      window.location.href = "home.html";
+    }
+  </script>
+
+</body>
+</html>
